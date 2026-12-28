@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cardápio de Réveillon | La Bella Delivery</title>
+<meta name="description" content="10 pratos para a sua ceia de Réveillon, entregues em Belém e Ananindeua. Faça sua reserva pelo WhatsApp.">
+<meta name="theme-color" content="#120d0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cardápio de Réveillon | La Bella Delivery">
+<meta property="og:description" content="Escolha o prato da sua ceia e reserve pelo WhatsApp. Belém e Ananindeua.">
+<meta property="og:image" content="https://labella-reveillon.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.webp">
+<link rel="preload" href="chau.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Chau;src:url(chau.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Assistant;src:url(assistant.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#120d0c;--panel:#1e1715;--ink:#f7f0e6;--soft:#cbbfb3;--red:#cc1414;--line:rgba(247,240,230,.16);
+--pad:clamp(16px,4vw,56px);--card:min(76vw,340px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-variant-ligatures:none;font:500 17px/1.45 Assistant,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+body.tem-ceia{padding-bottom:96px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img{display:block}
+h1,h2,h3,.t{font-family:Chau,Assistant,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* topo */
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:28px;padding:10px var(--pad);background:linear-gradient(rgba(18,13,12,.95),rgba(18,13,12,.6) 60%,rgba(18,13,12,0));transition:background-color .3s}
+header.solido{background-color:var(--bg)}
+header img{width:92px;height:auto}
+nav{display:none;gap:24px}
+nav a{text-decoration:none;font-weight:600;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+.insta{margin-left:auto;font-weight:600;font-size:16px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.insta:hover{text-decoration:underline}
+
+/* destaque */
+.hero{position:relative;height:min(86svh,760px);min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.hero .fundo{position:absolute;inset:0 0 22%}
+.fundo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.fundo img.on{opacity:1;animation:perto 9s ease-out both}
+@keyframes perto{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 28%,rgba(18,13,12,.8) 60%,var(--bg) 78%)}
+.info{position:relative;z-index:2;width:100%;padding:0 var(--pad) 20px;max-width:760px}
+.info .rot{color:var(--ink);font-weight:700;font-size:17px;margin-bottom:6px}
+.info h1{font-size:clamp(38px,10.5vw,68px);text-transform:uppercase}
+.info p.d{margin-top:8px;font-size:19px;font-weight:700}
+.acoes{display:flex;gap:10px;margin-top:16px}
+.btn{min-height:54px;padding:0 20px;border-radius:8px;font-weight:700;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;white-space:nowrap}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:#e01b1b}
+.btn.s{background:rgba(247,240,230,.17)}.btn.s:hover{background:rgba(247,240,230,.28)}
+.acoes .btn{flex:1}
+.pontos{display:flex;gap:0;margin:12px 0 0 -4px}
+.pontos button{padding:14px 4px}
+.pontos i{display:block;width:26px;height:4px;border-radius:2px;background:rgba(247,240,230,.3)}
+.pontos .on i{background:var(--ink)}
+
+/* fileiras */
+main{position:relative;z-index:3}
+section.fila{padding-top:26px;position:relative;scroll-margin-top:60px}
+.fila h2{font-size:clamp(25px,3vw,32px);padding:0 var(--pad)}
+.trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);padding:14px var(--pad) 16px;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.item{flex:none;scroll-snap-align:start;display:flex;align-items:flex-end}
+.num{font:400 170px/.76 Chau,sans-serif;color:var(--bg);-webkit-text-stroke:3px #a89a8d;margin-right:-16px;letter-spacing:-.06em;padding-left:4px}
+.capa{position:relative;display:block;width:var(--card);aspect-ratio:16/10;border-radius:10px;overflow:hidden;text-align:left;padding:0;background:var(--panel);transition:transform .25s}
+.capa img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.num + .capa{width:min(66vw,320px)}
+.capa .t{position:absolute;left:0;top:0;max-width:94%;background:rgba(18,13,12,.86);padding:9px 14px 10px;border-radius:0 0 12px 0;font-size:20px;text-transform:uppercase}
+.capa .b{position:absolute;inset:auto 0 0;background:rgba(18,13,12,.82);padding:8px 14px 9px;display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600}
+.capa .b b{font:400 23px/1 Chau,sans-serif}
+.seta{display:none}
+
+/* fechamento */
+.fim{position:relative;margin-top:44px;padding:88px var(--pad) 72px;text-align:center;background:linear-gradient(var(--bg),rgba(18,13,12,.35) 45%,var(--bg)),url(fogos.webp) center 20%/cover}
+.fim h2{font-size:clamp(36px,7vw,60px)}
+.fim p{margin:14px auto 24px;max-width:30em;font-size:19px}
+footer{padding:0 var(--pad) 36px;text-align:center;color:var(--soft);font-size:16px}
+footer a{display:inline-block;padding:10px}
+
+/* detalhe */
+dialog{border:0;padding:0;color:var(--ink);background:var(--panel);margin:auto auto 0;width:100%;max-width:100%;max-height:94dvh;border-radius:18px 18px 0 0;overflow-y:auto;overscroll-behavior:contain}
+dialog[open]{animation:sobe .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes sobe{from{transform:translateY(60px);opacity:0}}
+dialog::backdrop{background:rgba(0,0,0,.76)}
+.foto{position:relative}
+.foto img{width:100%;aspect-ratio:3/2;max-height:46dvh;object-fit:cover}
+.foto::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--panel))}
+.x{position:absolute;z-index:2;top:12px;right:12px;width:48px;height:48px;border-radius:50%;background:rgba(18,13,12,.86);display:grid;place-items:center}
+.x svg{width:22px}
+.corpo{padding:4px 20px calc(24px + env(safe-area-inset-bottom));position:relative}
+.corpo h2{font-size:34px;text-transform:uppercase}
+.preco{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;margin:10px 0 12px}
+.preco b{font:400 34px/1 Chau,sans-serif}
+.preco span{font-size:18px;font-weight:600;color:var(--soft)}
+.corpo>p{font-size:19px}
+.pilha{display:grid;gap:10px;margin-top:20px}
+.prox{margin-top:18px;border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between}
+.prox button{min-height:48px;font-weight:600;color:var(--soft)}.prox button:hover{color:var(--ink)}
+
+/* minha ceia */
+.barra{position:fixed;z-index:9;inset:auto 0 0;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);display:none;align-items:center;gap:14px}
+.tem-ceia .barra{display:flex}
+.barra div{line-height:1.2;font-weight:600}
+.barra b{display:block;font:400 24px/1.1 Chau,sans-serif}
+.barra .btn{margin-left:auto}
+.linha{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.linha .n{flex:1;font-weight:700;line-height:1.25}
+.linha .n small{display:block;font-size:16px;font-weight:500;color:var(--soft)}
+.linha button{width:46px;height:46px;border-radius:8px;background:rgba(247,240,230,.12);font-size:24px;line-height:1}
+.linha output{min-width:22px;text-align:center;font-weight:700;font-size:19px}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font-size:19px;font-weight:700}
+.total b{font:400 32px/1 Chau,sans-serif}
+#ceia .corpo{padding-top:22px}
+
+@media(max-width:359px){.acoes{flex-direction:column}.acoes .btn{flex:none}}
+@media(min-width:800px){
+ :root{--card:380px}
+ nav{display:flex}header img{width:116px}
+ .hero{height:min(88vh,860px)}
+ .hero .fundo{inset:0}
+ .hero::after{background:linear-gradient(90deg,rgba(18,13,12,.92),rgba(18,13,12,.45) 45%,transparent 70%),linear-gradient(transparent 60%,var(--bg))}
+ .info{padding-bottom:56px}.acoes .btn{flex:none;padding:0 28px}
+ .num + .capa{width:350px}.num{font-size:220px}
+ .seta{display:grid;place-items:center;position:absolute;z-index:4;bottom:16px;top:78px;width:var(--pad);background:rgba(18,13,12,.7);opacity:0;transition:opacity .2s}
+ .fila:hover .seta,.seta:focus-visible{opacity:1}.seta svg{width:28px}
+ .seta.e{left:0}.seta.d{right:0}
+ dialog{margin:auto;width:760px;border-radius:16px;max-height:92vh}
+ .foto img{aspect-ratio:16/9}
+ .corpo{padding:4px 36px 28px}.corpo h2{font-size:44px}
+ .pilha{grid-template-columns:1fr 1fr}#ceia{width:560px}#ceia .pilha{grid-template-columns:1fr}
+}
+@media(hover:hover){.capa:hover{transform:scale(1.03)}.capa:hover img{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="topo">
+  <a href="#" aria-label="Início"><img src="logo.webp" width="420" height="244" alt="La Bella Delivery"></a>
+  <nav><a href="#files">Filés</a><a href="#mar">Peixes e camarão</a><a href="#seis">Para 6 pessoas</a><a href="#cinco">Para 4 ou 5</a></nav>
+  <a class="insta" href="https://www.instagram.com/labelladeliveryoficial/" target="_blank" rel="noopener">Instagram</a>
+</header>
+
+<div class="hero" id="hero">
+  <div class="fundo" id="fundo"></div>
+  <div class="info">
+    <p class="rot">Cardápio especial de Réveillon</p>
+    <h1 id="h-nome"></h1>
+    <p class="d" id="h-info"></p>
+    <div class="acoes">
+      <a class="btn p" id="h-zap" target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Reservar</a>
+      <button class="btn s" id="h-ver">Ver o prato</button>
+    </div>
+    <div class="pontos" id="pontos"></div>
+  </div>
+</div>
+
+<main id="filas"></main>
+
+<div class="fim">
+  <h2>Comida delivery feita com afeto!</h2>
+  <p>Faça sua reserva pelo WhatsApp. Pedidos limitados. Atendemos Belém e Ananindeua.</p>
+  <a class="btn p" id="f-zap" target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Falar no WhatsApp</a>
+</div>
+<footer><a href="tel:+5591983972767">(91) 98397-2767</a> <a href="https://www.instagram.com/labelladeliveryoficial/" target="_blank" rel="noopener">@labelladeliveryoficial</a></footer>
+
+<div class="barra"><div><span id="b-q"></span><b id="b-t"></b></div><button class="btn p" id="b-abrir">Ver minha ceia</button></div>
+
+<dialog id="prato" aria-labelledby="p-nome">
+  <div class="foto"><img id="p-img" alt=""><button class="x" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><use href="#fx"/></svg></button></div>
+  <div class="corpo">
+    <h2 id="p-nome"></h2>
+    <div class="preco"><b id="p-preco"></b><span id="p-serve"></span></div>
+    <p id="p-desc"></p>
+    <div class="pilha">
+      <a class="btn p" id="p-zap" target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Reservar no WhatsApp</a>
+      <button class="btn s" id="p-add"></button>
+    </div>
+    <div class="prox"><button id="p-ant">‹ Anterior</button><button id="p-prox">Próximo ›</button></div>
+  </div>
+</dialog>
+
+<dialog id="ceia" aria-labelledby="c-t">
+  <button class="x" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><use href="#fx"/></svg></button>
+  <div class="corpo">
+    <h2 id="c-t">Minha ceia</h2>
+    <div id="c-lista"></div>
+    <div class="total"><span>Total dos pratos</span><b id="c-total"></b></div>
+    <p>A reserva e a entrega são confirmadas pelo WhatsApp.</p>
+    <div class="pilha"><a class="btn p" id="c-zap" target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Enviar pelo WhatsApp</a></div>
+  </div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.7 3.100.6a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .2-1.200c-.1-.1-.3-.2-.5-.3Z"/></symbol>
+<symbol id="fx" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+<symbol id="sd" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="se" viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<script>
+const FONE='5591983972767';
+// Para mudar preço, texto ou tirar um prato, edite só esta lista.
+const PRATOS=[
+{id:'pernil',n:'Pernil La Bella',p:390,s:5,st:'Serve até 5 pessoas',d:'Pernil assado no forno com camada externa de bacon, acompanha arroz com lentilha e batata palha.',f:'55% 50%'},
+{id:'bacalhau',n:'Bacalhau à Portuguesa',p:470,s:4,d:'Bacalhau em lascas refogado ao azeite de oliva com batata, cenoura, pimentões, cebola, azeitonas e ovos.'},
+{id:'queijos',n:'Filé ao Molho 3 Queijos Família',p:470,s:6,d:'Peça inteira de filé ao molho com queijos provolone, parmesão e mussarela, servido com arroz com lentilha e batata palha artesanal.'},
+{id:'chef',n:'Filé do Chef Família',p:470,s:6,d:'Peça inteira de filé coberto com tiras de bacon e mussarela, com arroz com lentilha e batata palha artesanal.',f:'50% 75%'},
+{id:'labella',n:'Filé La Bella Família',p:470,s:5,d:'Medalhões de filé ao molho do chef com champignon, arroz com lentilha, farofa de ovo e batata palha.'},
+{id:'recheado',n:'Filé Recheado Família',p:470,s:6,d:'Peça inteira de filé recheado com presunto de peru e mussarela, servido com arroz com lentilha e batata palha artesanal.',f:'60% 50%'},
+{id:'madeira',n:'Filé ao Molho Madeira',p:470,s:5,d:'Medalhões de filé ao molho madeira servido com arroz com lentilha e batata palha artesanal.',f:'50% 85%'},
+{id:'salmao',n:'Salmão Assado',p:450,s:6,d:'Peça inteira de filé de salmão assado com ervas finas e limão siciliano, arroz com lentilha, salada de legumes e batata palha.'},
+{id:'salmaocamarao',n:'Salmão Assado com Molho de Camarão',p:470,s:6,d:'Peça inteira de filé de salmão assado, servido com arroz com lentilha, salada de legumes e batata palha.',f:'50% 45%'},
+{id:'camarao',n:'Camarão Internacional',p:400,s:5,d:'Camarão rosa com arroz cremoso, ervilhas, presunto, parmesão e mussarela. Finalizado com batata palha.'}];
+const FILAS=[
+['todos','Os 10 pratos do Réveillon',PRATOS.map(x=>x.id),1],
+['files','Filés da casa',['chef','queijos','recheado','madeira','labella']],
+['mar','Peixes e camarão',['camarao','salmao','bacalhau','salmaocamarao']],
+['seis','Servem 6 pessoas',['recheado','salmao','chef','salmaocamarao','queijos']],
+['cinco','Servem 4 ou 5 pessoas',['pernil','madeira','camarao','bacalhau','labella']]];
+const DESTAQUES=['recheado','camarao','chef','pernil','salmao'];
+
+const $=i=>document.getElementById(i), P=id=>PRATOS.find(x=>x.id===id), R=v=>'R$'+v.toLocaleString('pt-BR');
+const serve=x=>x.st||`Serve ${x.s} pessoas`;
+const zap=t=>`https://wa.me/${FONE}?text=${encodeURIComponent(t)}`;
+const zapPrato=x=>zap(`Olá! Vi o cardápio de Réveillon e quero reservar: ${x.n} (${R(x.p)}).`);
+$('f-zap').href=zap('Olá! Vi o cardápio de Réveillon e quero fazer uma reserva.');
+
+// fileiras
+$('filas').innerHTML=FILAS.map(([id,t,ids,num],k)=>`<section class="fila" id="${id}"><h2>${t}</h2>
+<button class="seta e" aria-label="Voltar"><svg><use href="#se"/></svg></button>
+<div class="trilho">${ids.map((d,i)=>{const x=P(d);return `<div class="item">${num?`<span class="num" aria-hidden="true">${i+1}</span>`:''}<button class="capa" data-p="${d}"><img src="${d}.webp" alt="" ${k||i>1?'loading="lazy"':''} style="object-position:${x.f||'50% 50%'}"><span class="t">${x.n}</span><span class="b"><span>${serve(x)}</span><b>${R(x.p)}</b></span></button></div>`}).join('')}</div>
+<button class="seta d" aria-label="Avançar"><svg><use href="#sd"/></svg></button></section>`).join('');
+document.querySelectorAll('.seta').forEach(b=>b.onclick=()=>{const t=b.parentNode.querySelector('.trilho');t.scrollBy({left:(b.classList.contains('d')?1:-1)*t.clientWidth*.8,behavior:'smooth'})});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-p]');if(c)abrir(c.dataset.p)});
+
+// destaque
+let at=0,relogio;
+$('fundo').innerHTML=DESTAQUES.map((d,i)=>`<img ${i?'data-':''}src="${d}.webp" alt="" style="object-position:${P(d).f||'50% 50%'}">`).join('');
+$('pontos').innerHTML=DESTAQUES.map(d=>`<button aria-label="Destaque: ${P(d).n}"><i></i></button>`).join('');
+const fotos=[...$('fundo').children],pts=[...$('pontos').children];
+function destaque(i){at=i;const x=P(DESTAQUES[i]);
+ [i,(i+1)%fotos.length].forEach(j=>{if(fotos[j].dataset.src){fotos[j].src=fotos[j].dataset.src;delete fotos[j].dataset.src}});
+ fotos.forEach((f,j)=>f.classList.toggle('on',j===i));pts.forEach((f,j)=>f.classList.toggle('on',j===i));
+ $('h-nome').textContent=x.n;$('h-info').textContent=`${R(x.p)}, ${serve(x).toLowerCase()}`;
+ $('h-zap').href=zapPrato(x);$('h-ver').onclick=()=>abrir(x.id)}
+function girar(){clearInterval(relogio);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)relogio=setInterval(()=>{if(!document.hidden&&!document.querySelector('dialog[open]')&&scrollY<300)destaque((at+1)%fotos.length)},7000)}
+pts.forEach((b,i)=>b.onclick=()=>{destaque(i);girar()});destaque(0);girar();
+addEventListener('scroll',()=>$('topo').classList.toggle('solido',scrollY>120),{passive:true});
+
+// detalhe: cada prato tem link próprio (#prato-chef) e o "voltar" do celular fecha
+let atual=null,interno=false;
+function mostra(id){const x=P(id);atual=id;$('p-img').src=id+'.webp';$('p-img').alt=x.n;$('p-img').style.objectPosition=x.f||'';
+ $('p-nome').textContent=x.n;$('p-preco').textContent=R(x.p);
+ $('p-serve').textContent=`${serve(x)}, cerca de ${R(Math.round(x.p/x.s))} por pessoa`;
+ $('p-desc').textContent=x.d;$('p-zap').href=zapPrato(x);botao();
+ if(!$('prato').open)$('prato').showModal();$('prato').scrollTop=0}
+function abrir(id){interno=true;history.pushState(null,'','#prato-'+id);mostra(id)}
+function rota(){const m=location.hash.match(/^#prato-(\w+)$/);if(m&&P(m[1]))mostra(m[1]);else if($('prato').open)$('prato').close()}
+addEventListener('popstate',()=>{rota();if(!location.hash.startsWith('#prato-'))interno=false});
+$('prato').addEventListener('close',()=>{if(location.hash.startsWith('#prato-')){if(interno){interno=false;history.back()}else history.replaceState(null,'',location.pathname)}});
+const passo=k=>{const i=PRATOS.findIndex(x=>x.id===atual),n=PRATOS[(i+k+PRATOS.length)%PRATOS.length].id;history.replaceState(null,'','#prato-'+n);mostra(n)};
+$('p-ant').onclick=()=>passo(-1);$('p-prox').onclick=()=>passo(1);
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-fecha]'))d.close()}));
+
+// minha ceia
+let ceia={};try{const c=JSON.parse(localStorage.getItem('ceia')||'{}');for(const k in c)if(P(k)&&c[k]>0)ceia[k]=c[k]}catch(e){}
+function botao(){if(atual)$('p-add').textContent=ceia[atual]?`Na minha ceia (${ceia[atual]}), pôr mais 1`:'Pôr na minha ceia'}
+function pinta(){try{localStorage.setItem('ceia',JSON.stringify(ceia))}catch(e){}
+ const it=PRATOS.filter(x=>ceia[x.id]),q=it.reduce((a,x)=>a+ceia[x.id],0),t=it.reduce((a,x)=>a+ceia[x.id]*x.p,0);
+ document.body.classList.toggle('tem-ceia',q>0);$('b-q').textContent=q===1?'1 prato':q+' pratos';$('b-t').textContent=$('c-total').textContent=R(t);
+ $('c-lista').innerHTML=it.map(x=>`<div class="linha"><div class="n">${x.n}<small>${R(x.p)}</small></div><button data-m="${x.id}" aria-label="Tirar um ${x.n}">−</button><output>${ceia[x.id]}</output><button data-a="${x.id}" aria-label="Mais um ${x.n}">+</button></div>`).join('');
+ $('c-zap').href=zap('Olá! Vi o cardápio de Réveillon e quero reservar:\n\n'+it.map(x=>`${ceia[x.id]}x ${x.n} (${R(x.p*ceia[x.id])})`).join('\n')+`\n\nTotal dos pratos: ${R(t)}`);
+ if(!q&&$('ceia').open)$('ceia').close();botao()}
+$('p-add').onclick=()=>{ceia[atual]=(ceia[atual]||0)+1;pinta()};
+$('c-lista').onclick=e=>{const {a,m}=e.target.dataset;if(a)ceia[a]++;if(m&&--ceia[m]<1)delete ceia[m];if(a||m)pinta()};
+$('b-abrir').onclick=()=>$('ceia').showModal();
+pinta();rota();
+</script>
+</body>
+</html>
