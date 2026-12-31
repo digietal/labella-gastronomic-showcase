@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cardápio | La Bella Delivery</title>
+<meta name="description" content="Filé mignon, camarão, salmão e peixes regionais. Individual, 2 pessoas, família e eventos. Peça pelo WhatsApp. Belém e Ananindeua.">
+<meta name="theme-color" content="#120d0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cardápio | La Bella Delivery">
+<meta property="og:description" content="Escolha o prato pelo número e peça pelo WhatsApp. Belém e Ananindeua.">
+<meta property="og:image" content="combinado.webp">
+<link rel="icon" href="logo.webp">
+<link rel="preload" href="chau.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Chau;src:url(chau.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Assistant;src:url(assistant.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#120d0c;--panel:#1e1715;--ink:#f7f0e6;--soft:#ddd2c6;--line:rgba(247,240,230,.28);--red:#cc1414;--zap:#0f7f43;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:500 20px/1.45 Assistant,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+body.tem{padding-bottom:calc(136px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+img{display:block}
+h1,h2,h3{font-family:Chau,Assistant,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+svg{width:28px;height:28px;flex:none}
+
+.topo{text-align:center;padding:22px 20px 30px;background:linear-gradient(rgba(18,13,12,.55),rgba(18,13,12,.7) 60%,var(--bg)),url(combinado.webp) center/cover}
+.topo img{width:180px;height:auto;margin:0 auto 12px}
+.topo h1{font-size:clamp(38px,10vw,60px)}
+.topo p{margin:10px auto 0;max-width:24em;font-size:21px;font-weight:600}
+.topo .obs{font-size:18px;font-weight:500;color:var(--soft)}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:6px 16px 26px}
+.menu a{color:var(--ink);text-decoration:none;font-weight:700;border:2px solid var(--line);border-radius:999px;padding:10px 18px;min-height:48px;display:flex;align-items:center}
+
+.cat{max-width:1240px;margin:0 auto;padding:0 0 18px}
+.cat>h2{font-size:clamp(34px,9vw,48px);text-align:center;padding:36px 20px 22px;scroll-margin-top:8px}
+.lista{display:grid;gap:44px}
+.prato{display:flex;flex-direction:column}
+.foto{position:relative}
+.foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.foto::after{content:"";position:absolute;inset:70% 0 -1px;background:linear-gradient(transparent,var(--bg))}
+.txt{padding:0 20px;margin-top:-10px;position:relative;z-index:2}
+.nome{display:flex;align-items:center;gap:14px}
+.num{flex:none;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:400 28px/1 Chau,sans-serif}
+.nome h3{font-size:30px;text-transform:uppercase}
+.desc{color:var(--soft);margin:10px 0 16px}
+.tams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tam{min-height:76px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--line);padding:8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.tam span{font-size:18px;color:var(--soft)}
+.tam b{font:400 27px/1.1 Chau,sans-serif}
+.tam[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.tam[aria-pressed=true] span{color:var(--bg)}
+.ev{display:none;margin-top:10px;border-radius:12px;background:var(--panel);padding:14px}
+.ev.on{display:block}
+.ev p{font-weight:700;margin-bottom:10px;text-align:center}
+.passo{display:flex;align-items:center;justify-content:center;gap:16px}
+.passo button{width:64px;height:64px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);font-size:34px;font-weight:800;line-height:1}
+.passo output{min-width:4.2em;text-align:center;font:400 30px/1.1 Chau,sans-serif}
+.ev .tot{text-align:center;margin-top:12px;font-weight:700}
+.ev .tot b{font:400 34px/1 Chau,sans-serif;display:block}
+.ev small{display:block;text-align:center;color:var(--soft);font-size:17px;margin-top:6px}
+
+.zap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:0 24px;border-radius:10px;background:var(--zap);color:#fff;font-size:22px;font-weight:800;text-decoration:none}
+.barra{position:fixed;z-index:9;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);padding:10px 16px calc(12px + env(safe-area-inset-bottom));display:none}
+.tem .barra{display:block}.tem footer .zap{display:none}
+.barra>div{max-width:620px;margin:0 auto}
+.barra p{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin-bottom:8px}
+.barra p b{font:400 28px/1 Chau,sans-serif}
+
+footer{text-align:center;padding:60px 20px 48px}
+footer h2{font-size:34px}
+footer p{margin:10px auto 0;max-width:26em}
+.horas{display:grid;gap:6px;margin:18px auto 22px;max-width:22em;font-weight:700}
+.horas span{font-weight:500;color:var(--soft)}
+footer .zap{max-width:420px;margin:0 auto 18px}
+footer a:not(.zap){color:var(--soft);display:inline-block;padding:10px}
+@media(min-width:760px){
+ .lista{grid-template-columns:1fr 1fr;gap:56px 32px;padding:0 32px}
+ .foto img{border-radius:12px 12px 0 0}.txt{padding:0 4px}
+ .topo{padding:36px 20px 40px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="topo">
+  <img src="logo.webp" width="420" height="244" alt="La Bella Delivery">
+  <h1>Cardápio</h1>
+  <p>Escolha pelo número, toque no tamanho e peça pelo WhatsApp.</p>
+  <p class="obs">Família serve 5 pessoas (10 porções). Eventos: você escolhe quantas pessoas e já vê o preço.</p>
+</div>
+<nav class="menu" id="menu" aria-label="Categorias"></nav>
+<div id="cats"></div>
+<footer>
+  <h2>Comida feita com afeto!</h2>
+  <p>Delivery por encomenda. Atendemos Belém e Ananindeua.</p>
+  <div class="horas"><div>Sexta <span>jantar, 18h às 22h</span></div><div>Sábado e domingo <span>almoço, 11h às 13h</span></div></div>
+  <a class="zap" id="f-zap"><svg><use href="#zap"/></svg>Falar no WhatsApp</a>
+  <a href="tel:+5591983972767">(91) 98397-2767</a><br>
+  <a href="https://www.instagram.com/labelladeliveryoficial/">@labelladeliveryoficial</a>
+</footer>
+<div class="barra"><div><p aria-live="polite"><span id="b-q"></span><b id="b-t"></b></p>
+<a class="zap" id="b-zap"><svg><use href="#zap"/></svg>Pedir no WhatsApp</a></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.7 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+<script>
+const FONE='5591983972767';
+/* ===== PARA MUDAR PREÇO OU TEXTO, EDITE SÓ ESTA PARTE =====
+   i = individual (1 pessoa) · d = 2 pessoas · f = família (5 pessoas)
+   e = preço por pessoa no evento · min = mínimo de pessoas no evento
+   fat = família vem em 10 fatias/porções (false = não é em fatias)        */
+const EVENTO_MIN=10, EVENTO_MAX=300;
+const CATS=[
+{c:'Filé Mignon',id:'file',p:[
+ {id:'labella',n:'Filé La Bella',i:75,d:150,f:400,e:80,d0:'Medalhões de filé ao molho do chef. Acompanha arroz piamontese, batata frita e farofa de ovo.'},
+ {id:'chef',n:'Filé do Chef',i:75,d:150,f:400,e:80,d0:'Filé coberto com bacon e muçarela, ao molho do chef. Acompanha arroz La Bella (cenoura, ervilha, presunto e passas) e batata frita.',fo:'50% 75%'},
+ {id:'queijos',n:'Filé 3 Queijos',i:75,d:150,f:400,e:80,d0:'Filé ao molho de provolone, parmesão e muçarela. Acompanha arroz piamontese e batata frita.'},
+ {id:'madeira',n:'Filé ao Molho Madeira',i:75,d:150,f:400,e:80,d0:'Filé ao molho madeira. Acompanha arroz La Bella e batata frita.',fo:'50% 85%'},
+ {id:'parmegiana',n:'Filé Parmegiana',i:75,d:150,f:400,e:80,fat:false,d0:'Filé empanado com molho de tomate, muçarela e parmesão. Acompanha fettuccine ao alho e azeite e batata frita.'},
+ {id:'fettuccinefile',n:'Fettuccine 3 Queijos com Filé',i:65,d:130,f:325,e:65,d0:'Fettuccine ao molho 3 queijos com tiras de filé mignon.'}]},
+{c:'Camarão',id:'camarao',p:[
+ {id:'camarao',n:'Camarão Internacional',i:70,d:140,f:390,e:78,d0:'Camarão rosa com arroz cremoso, ervilha, presunto e queijos. Finalizado com batata palha.'},
+ {id:'cremecamarao',n:'Creme de Camarão',i:70,d:140,f:390,e:78,d0:'Camarão rosa ao creme. Acompanha arroz branco e batata palha.'},
+ {id:'camaraoalho',n:'Camarão ao Alho e Parmesão',i:70,d:140,f:390,e:78,d0:'Camarão rosa salteado no azeite e alho, finalizado com parmesão. Acompanha arroz La Bella e batata palha.'},
+ {id:'risotocamarao',n:'Risoto de Camarão',i:75,d:150,f:375,e:75,d0:'Risoto com camarão rosa grelhado.'},
+ {id:'fettuccinecamarao',n:'Fettuccine 3 Queijos com Camarão',i:65,d:130,f:325,e:65,d0:'Fettuccine ao molho 3 queijos com camarão rosa.'}]},
+{c:'Salmão',id:'salmao',p:[
+ {id:'salmao',n:'Salmão Grelhado',i:65,d:130,f:400,e:80,d0:'Acompanha arroz piamontese, salada de legumes e batata palha.'},
+ {id:'salmaocamarao',n:'Salmão com Molho de Camarão',i:75,d:150,f:450,e:90,d0:'Acompanha arroz branco e batata palha.',fo:'50% 45%'},
+ {id:'salmaocrocante',n:'Salmão Crocante',i:80,d:160,f:450,e:90,d0:'Salmão empanado na farinha panko. Acompanha risoto de parmesão.'}]},
+{c:'Peixes',id:'peixes',p:[
+ {id:'risotofilhote',n:'Risoto de Filhote',i:85,d:170,f:425,e:85,d0:'Risoto de parmesão com filhote grelhado.'},
+ {id:'pescada',n:'Pescada Grelhada',i:70,d:140,f:370,e:74,d0:'Acompanha arroz branco e salada de legumes.'},
+ {id:'filhotecamarao',n:'Filhote ao Molho de Camarão',i:85,d:170,f:400,e:80,d0:'Acompanha arroz branco e salada de legumes.'},
+ {id:'bacalhau',n:'Bacalhau em Lascas',i:90,d:180,f:470,e:94,d0:'Acompanha arroz branco e batata palha.'}]},
+{c:'Combinado',id:'combinado',p:[
+ {id:'combinado',n:'Combinado Especial',d:160,q:300,f:370,e:74,fat:false,d0:'Filé em tiras, camarão rosa na chapa e filé de pescada amarela. Acompanha arroz branco, farofa e batata frita.'}]}];
+/* ===== FIM DA PARTE DE EDITAR ===== */
+const $=i=>document.getElementById(i), R=v=>'R$'+v.toLocaleString('pt-BR');
+const zap=t=>`https://wa.me/${FONE}?text=${encodeURIComponent(t)}`;
+const P=[];CATS.forEach(c=>c.p.forEach(x=>{x.k=P.length+1;P.push(x)}));
+const TAM={i:['Individual','1 pessoa'],d:['2 pessoas',''],q:['4 pessoas',''],f:['Família','5 pessoas']};
+const CHIP={i:'Individual',d:'2 pessoas',q:'4 pessoas',f:'Família (5)'};
+const rotFam=x=>x.fat===false?'5 pessoas':'5 pessoas · 10 porções';
+const precoEv=(x,n)=>Math.round(x.e*n/10)*10;
+$('menu').innerHTML=CATS.map(c=>`<a href="#${c.id}">${c.c}</a>`).join('');
+$('cats').innerHTML=CATS.map(c=>`<section class="cat"><h2 id="${c.id}">${c.c}</h2><div class="lista">${c.p.map(x=>`
+<article class="prato" id="p${x.k}">
+<div class="foto"><img src="${x.id}.webp" alt="${x.n}" ${x.k>2?'loading="lazy"':''} style="object-position:${x.fo||'50% 50%'}"></div>
+<div class="txt"><div class="nome"><span class="num" aria-label="Número ${x.k}">${x.k}</span><h3>${x.n}</h3></div>
+<p class="desc">${x.d0}</p>
+<div class="tams">${['i','d','q','f'].filter(t=>x[t]).map(t=>`<button class="tam" data-k="${x.k}" data-t="${t}" aria-pressed="false"><span>${CHIP[t]}</span><b>${R(x[t])}</b></button>`).join('')}
+<button class="tam" data-k="${x.k}" data-t="e" aria-pressed="false" aria-expanded="false"><span>Evento</span><b>Escolher</b></button></div>
+<div class="ev" id="ev${x.k}"><p>Quantas pessoas no evento?</p>
+<div class="passo"><button data-k="${x.k}" data-v="-5" aria-label="Menos 5 pessoas">−</button><output id="n${x.k}">${EVENTO_MIN*2} pessoas</output><button data-k="${x.k}" data-v="5" aria-label="Mais 5 pessoas">+</button></div>
+<p class="tot" aria-live="polite">Fica <b id="t${x.k}"></b></p><small>Mínimo de ${EVENTO_MIN} pessoas. Confirmamos o valor pelo WhatsApp.</small></div>
+</div></article>`).join('')}</div></section>`).join('');
+let sel={};try{sel=JSON.parse(sessionStorage.getItem('pedido')||'{}')}catch(e){}
+const pess={};P.forEach(x=>pess[x.k]=(sel[x.k+'e']||EVENTO_MIN*2));
+function itens(){return Object.keys(sel).map(key=>{const k=parseInt(key),t=key.replace(/\d+/,''),x=P[k-1];if(!x)return null;
+ if(t==='e'){const n=pess[k];return{x,t,txt:`Evento para ${n} pessoas`,v:precoEv(x,n)}}
+ return{x,t,txt:t==='f'?'Família ('+rotFam(x)+')':TAM[t][0]+(TAM[t][1]?' ('+TAM[t][1]+')':''),v:x[t]}}).filter(Boolean)}
+function pinta(){
+ Object.keys(sel).forEach(key=>{if(key.endsWith('e'))sel[key]=pess[parseInt(key)]});
+ try{sessionStorage.setItem('pedido',JSON.stringify(sel))}catch(e){}
+ document.querySelectorAll('.tam').forEach(b=>{const key=b.dataset.k+b.dataset.t,on=key in sel;b.setAttribute('aria-pressed',on);
+  if(b.dataset.t==='e'){b.setAttribute('aria-expanded',on);$('ev'+b.dataset.k).classList.toggle('on',on);b.querySelector('b').textContent=on?'Escolhido':'Escolher'}});
+ P.forEach(x=>{$('n'+x.k).textContent=pess[x.k]+' pessoas';$('t'+x.k).textContent=R(precoEv(x,pess[x.k]))});
+ const it=itens(),t=it.reduce((a,y)=>a+y.v,0);
+ document.body.classList.toggle('tem',it.length>0);
+ $('b-q').textContent=it.length===1?'1 item escolhido':it.length+' itens escolhidos';$('b-t').textContent=R(t);
+ const linha=y=>`Nº ${y.x.k} ${y.x.n} – ${y.txt} – ${R(y.v)}`;
+ const ev=it.some(y=>y.t==='e')?'\n\n(O valor do evento é uma estimativa, aguardo a confirmação.)':'';
+ const msg=it.length===1?`Olá! Quero pedir: ${linha(it[0])}.${ev}`:'Olá! Quero pedir:\n\n'+it.map(y=>'• '+linha(y)).join('\n')+`\n\nTotal: ${R(t)}${ev}`;
+ $('b-zap').href=zap(msg);$('f-zap').href=it.length?zap(msg):zap('Olá! Vi o cardápio da La Bella e quero fazer um pedido.')}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.tam');
+ if(b){const key=b.dataset.k+b.dataset.t;if(key in sel)delete sel[key];else sel[key]=b.dataset.t==='e'?pess[b.dataset.k]:1;pinta();return}
+ const s=e.target.closest('.passo button');
+ if(s){const k=s.dataset.k;pess[k]=Math.min(EVENTO_MAX,Math.max(EVENTO_MIN,pess[k]+(+s.dataset.v)));pinta()}});
+pinta();
+if(location.hash){const a=$(location.hash.slice(1));if(a)a.scrollIntoView()}
+</script>
+</body>
+</html>
