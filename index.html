@@ -89,7 +89,7 @@ footer a:not(.zap){color:var(--soft);display:inline-block;padding:10px}
   <img src="logo.webp" width="420" height="244" alt="La Bella Delivery">
   <h1>Cardápio</h1>
   <p>Escolha pelo número, toque no tamanho e peça pelo WhatsApp.</p>
-  <p class="obs">Família serve 5 pessoas (10 porções). Eventos: você escolhe quantas pessoas e já vê o preço.</p>
+  <p class="obs">Família serve 6 pessoas (12 porções). Eventos: você escolhe quantas pessoas e já vê o preço.</p>
 </div>
 <nav class="menu" id="menu" aria-label="Categorias"></nav>
 <div id="cats"></div>
@@ -109,43 +109,43 @@ footer a:not(.zap){color:var(--soft);display:inline-block;padding:10px}
 <script>
 const FONE='5591983972767';
 /* ===== PARA MUDAR PREÇO OU TEXTO, EDITE SÓ ESTA PARTE =====
-   i = individual (1 pessoa) · d = 2 pessoas · f = família (5 pessoas)
+   i = individual (1 pessoa) · d = 2 pessoas · f = família (6 pessoas)
    e = preço por pessoa no evento · min = mínimo de pessoas no evento
-   fat = família vem em 10 fatias/porções (false = não é em fatias)        */
+   fat = família vem em 12 fatias/porções (false = não é em fatias)        */
 const EVENTO_MIN=10, EVENTO_MAX=300;
 const CATS=[
 {c:'Filé Mignon',id:'file',p:[
- {id:'labella',n:'Filé La Bella',i:75,d:150,f:400,e:80,d0:'Medalhões de filé ao molho do chef. Acompanha arroz piamontese, batata frita e farofa de ovo.'},
- {id:'chef',n:'Filé do Chef',i:75,d:150,f:400,e:80,d0:'Filé coberto com bacon e muçarela, ao molho do chef. Acompanha arroz La Bella (cenoura, ervilha, presunto e passas) e batata frita.',fo:'50% 75%'},
- {id:'queijos',n:'Filé 3 Queijos',i:75,d:150,f:400,e:80,d0:'Filé ao molho de provolone, parmesão e muçarela. Acompanha arroz piamontese e batata frita.'},
- {id:'madeira',n:'Filé ao Molho Madeira',i:75,d:150,f:400,e:80,d0:'Filé ao molho madeira. Acompanha arroz La Bella e batata frita.',fo:'50% 85%'},
- {id:'parmegiana',n:'Filé Parmegiana',i:75,d:150,f:400,e:80,fat:false,d0:'Filé empanado com molho de tomate, muçarela e parmesão. Acompanha fettuccine ao alho e azeite e batata frita.'},
- {id:'fettuccinefile',n:'Fettuccine 3 Queijos com Filé',i:65,d:130,f:325,e:65,d0:'Fettuccine ao molho 3 queijos com tiras de filé mignon.'}]},
+ {id:'labella',n:'Filé La Bella',i:80,d:155,f:450,e:75,d0:'Medalhões de filé ao molho do chef. Acompanha arroz piamontese, batata frita e farofa de ovo.'},
+ {id:'chef',n:'Filé do Chef',i:80,d:155,f:450,e:75,d0:'Filé coberto com bacon e muçarela, ao molho do chef. Acompanha arroz La Bella (cenoura, ervilha, presunto e passas) e batata frita.',fo:'50% 75%'},
+ {id:'queijos',n:'Filé 3 Queijos',i:80,d:155,f:450,e:75,d0:'Filé ao molho de provolone, parmesão e muçarela. Acompanha arroz piamontese e batata frita.'},
+ {id:'madeira',n:'Filé ao Molho Madeira',i:80,d:155,f:450,e:75,d0:'Filé ao molho madeira. Acompanha arroz La Bella e batata frita.',fo:'50% 85%'},
+ {id:'parmegiana',n:'Filé Parmegiana',i:80,d:155,f:450,e:75,fat:false,d0:'Filé empanado com molho de tomate, muçarela e parmesão. Acompanha fettuccine ao alho e azeite e batata frita.'},
+ {id:'fettuccinefile',n:'Fettuccine 3 Queijos com Filé',i:70,d:135,f:400,e:65,d0:'Fettuccine ao molho 3 queijos com tiras de filé mignon.'}]},
 {c:'Camarão',id:'camarao',p:[
- {id:'camarao',n:'Camarão Internacional',i:70,d:140,f:390,e:78,d0:'Camarão rosa com arroz cremoso, ervilha, presunto e queijos. Finalizado com batata palha.'},
- {id:'cremecamarao',n:'Creme de Camarão',i:70,d:140,f:390,e:78,d0:'Camarão rosa ao creme. Acompanha arroz branco e batata palha.'},
- {id:'camaraoalho',n:'Camarão ao Alho e Parmesão',i:70,d:140,f:390,e:78,d0:'Camarão rosa salteado no azeite e alho, finalizado com parmesão. Acompanha arroz La Bella e batata palha.'},
- {id:'risotocamarao',n:'Risoto de Camarão',i:75,d:150,f:375,e:75,d0:'Risoto com camarão rosa grelhado.'},
- {id:'fettuccinecamarao',n:'Fettuccine 3 Queijos com Camarão',i:65,d:130,f:325,e:65,d0:'Fettuccine ao molho 3 queijos com camarão rosa.'}]},
+ {id:'camarao',n:'Camarão Internacional',i:75,d:145,f:430,e:70,d0:'Camarão rosa com arroz cremoso, ervilha, presunto e queijos. Finalizado com batata palha.'},
+ {id:'cremecamarao',n:'Creme de Camarão',i:75,d:145,f:430,e:70,d0:'Camarão rosa ao creme. Acompanha arroz branco e batata palha.'},
+ {id:'camaraoalho',n:'Camarão ao Alho e Parmesão',i:75,d:145,f:430,e:70,d0:'Camarão rosa salteado no azeite e alho, finalizado com parmesão. Acompanha arroz La Bella e batata palha.'},
+ {id:'risotocamarao',n:'Risoto de Camarão',i:80,d:155,f:450,e:75,d0:'Risoto com camarão rosa grelhado.'},
+ {id:'fettuccinecamarao',n:'Fettuccine 3 Queijos com Camarão',i:70,d:135,f:400,e:65,d0:'Fettuccine ao molho 3 queijos com camarão rosa.'}]},
 {c:'Salmão',id:'salmao',p:[
- {id:'salmao',n:'Salmão Grelhado',i:65,d:130,f:400,e:80,d0:'Acompanha arroz piamontese, salada de legumes e batata palha.'},
- {id:'salmaocamarao',n:'Salmão com Molho de Camarão',i:75,d:150,f:450,e:90,d0:'Acompanha arroz branco e batata palha.',fo:'50% 45%'},
- {id:'salmaocrocante',n:'Salmão Crocante',i:80,d:160,f:450,e:90,d0:'Salmão empanado na farinha panko. Acompanha risoto de parmesão.'}]},
+ {id:'salmao',n:'Salmão Grelhado',i:70,d:135,f:400,e:65,d0:'Acompanha arroz piamontese, salada de legumes e batata palha.'},
+ {id:'salmaocamarao',n:'Salmão com Molho de Camarão',i:80,d:155,f:450,e:75,d0:'Acompanha arroz branco e batata palha.',fo:'50% 45%'},
+ {id:'salmaocrocante',n:'Salmão Crocante',i:85,d:165,f:480,e:80,d0:'Salmão empanado na farinha panko. Acompanha risoto de parmesão.'}]},
 {c:'Peixes',id:'peixes',p:[
- {id:'risotofilhote',n:'Risoto de Filhote',i:85,d:170,f:425,e:85,d0:'Risoto de parmesão com filhote grelhado.'},
- {id:'pescada',n:'Pescada Grelhada',i:70,d:140,f:370,e:74,d0:'Acompanha arroz branco e salada de legumes.'},
- {id:'filhotecamarao',n:'Filhote ao Molho de Camarão',i:85,d:170,f:400,e:80,d0:'Acompanha arroz branco e salada de legumes.'},
- {id:'bacalhau',n:'Bacalhau em Lascas',i:90,d:180,f:470,e:94,d0:'Acompanha arroz branco e batata palha.'}]},
+ {id:'risotofilhote',n:'Risoto de Filhote',i:90,d:175,f:510,e:85,d0:'Risoto de parmesão com filhote grelhado.'},
+ {id:'pescada',n:'Pescada Grelhada',i:75,d:145,f:430,e:70,d0:'Acompanha arroz branco e salada de legumes.'},
+ {id:'filhotecamarao',n:'Filhote ao Molho de Camarão',i:90,d:175,f:510,e:85,d0:'Acompanha arroz branco e salada de legumes.'},
+ {id:'bacalhau',n:'Bacalhau em Lascas',i:95,d:185,f:540,e:90,d0:'Acompanha arroz branco e batata palha.'}]},
 {c:'Combinado',id:'combinado',p:[
- {id:'combinado',n:'Combinado Especial',d:160,q:300,f:370,e:74,fat:false,d0:'Filé em tiras, camarão rosa na chapa e filé de pescada amarela. Acompanha arroz branco, farofa e batata frita.'}]}];
+ {id:'combinado',n:'Combinado Especial',d:160,q:300,f:450,e:75,fat:false,d0:'Filé em tiras, camarão rosa na chapa e filé de pescada amarela. Acompanha arroz branco, farofa e batata frita.'}]}];
 /* ===== FIM DA PARTE DE EDITAR ===== */
 const $=i=>document.getElementById(i), R=v=>'R$'+v.toLocaleString('pt-BR');
 const zap=t=>`https://wa.me/${FONE}?text=${encodeURIComponent(t)}`;
 const P=[];CATS.forEach(c=>c.p.forEach(x=>{x.k=P.length+1;P.push(x)}));
-const TAM={i:['Individual','1 pessoa'],d:['2 pessoas',''],q:['4 pessoas',''],f:['Família','5 pessoas']};
-const CHIP={i:'Individual',d:'2 pessoas',q:'4 pessoas',f:'Família (5)'};
-const rotFam=x=>x.fat===false?'5 pessoas':'5 pessoas · 10 porções';
-const precoEv=(x,n)=>Math.round(x.e*n/10)*10;
+const TAM={i:['Individual','1 pessoa'],d:['2 pessoas',''],q:['4 pessoas',''],f:['Família','6 pessoas']};
+const CHIP={i:'Individual',d:'2 pessoas',q:'4 pessoas',f:'Família (6)'};
+const rotFam=x=>x.fat===false?'6 pessoas':'6 pessoas · 12 porções';
+const precoEv=(x,n)=>x.e*n;
 $('menu').innerHTML=CATS.map(c=>`<a href="#${c.id}">${c.c}</a>`).join('');
 $('cats').innerHTML=CATS.map(c=>`<section class="cat"><h2 id="${c.id}">${c.c}</h2><div class="lista">${c.p.map(x=>`
 <article class="prato" id="p${x.k}">
@@ -156,7 +156,7 @@ $('cats').innerHTML=CATS.map(c=>`<section class="cat"><h2 id="${c.id}">${c.c}</h
 <button class="tam" data-k="${x.k}" data-t="e" aria-pressed="false" aria-expanded="false"><span>Evento</span><b>Escolher</b></button></div>
 <div class="ev" id="ev${x.k}"><p>Quantas pessoas no evento?</p>
 <div class="passo"><button data-k="${x.k}" data-v="-5" aria-label="Menos 5 pessoas">−</button><output id="n${x.k}">${EVENTO_MIN*2} pessoas</output><button data-k="${x.k}" data-v="5" aria-label="Mais 5 pessoas">+</button></div>
-<p class="tot" aria-live="polite">Fica <b id="t${x.k}"></b></p><small>Mínimo de ${EVENTO_MIN} pessoas. Confirmamos o valor pelo WhatsApp.</small></div>
+<p class="tot" aria-live="polite">Fica <b id="t${x.k}"></b></p><small>${R(x.e)} por pessoa · mínimo de ${EVENTO_MIN} pessoas.</small></div>
 </div></article>`).join('')}</div></section>`).join('');
 let sel={};try{sel=JSON.parse(sessionStorage.getItem('pedido')||'{}')}catch(e){}
 const pess={};P.forEach(x=>pess[x.k]=(sel[x.k+'e']||EVENTO_MIN*2));
@@ -173,7 +173,7 @@ function pinta(){
  document.body.classList.toggle('tem',it.length>0);
  $('b-q').textContent=it.length===1?'1 item escolhido':it.length+' itens escolhidos';$('b-t').textContent=R(t);
  const linha=y=>`Nº ${y.x.k} ${y.x.n} – ${y.txt} – ${R(y.v)}`;
- const ev=it.some(y=>y.t==='e')?'\n\n(O valor do evento é uma estimativa, aguardo a confirmação.)':'';
+ const ev='';
  const msg=it.length===1?`Olá! Quero pedir: ${linha(it[0])}.${ev}`:'Olá! Quero pedir:\n\n'+it.map(y=>'• '+linha(y)).join('\n')+`\n\nTotal: ${R(t)}${ev}`;
  $('b-zap').href=zap(msg);$('f-zap').href=it.length?zap(msg):zap('Olá! Vi o cardápio da La Bella e quero fazer um pedido.')}
 document.addEventListener('click',e=>{
